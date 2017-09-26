@@ -64,7 +64,7 @@ $db = new PDO("mysql:host=127.0.0.1;dbname=database;port=3306", "root", "PASSWOR
 
 ---
 ### restart
-```
+```bash
 $ sudo mysql.server start
 
 $ sudo nginx -s stop && sudo nginx
@@ -74,6 +74,8 @@ $ sudo nginx
 
 $ sudo pkill php-fpm
 $ sudo php-fpm
+
+$ sudo /etc/init.d/php-fastcgi start ;???
 ```
 
 ### configs
@@ -86,4 +88,35 @@ $ sudo php-fpm
 > Can't connect to local MySQL server through socket '/tmp/mysql.sock' (2)
 ```bash
 $ sudo mysql.server start
+```
+
+> failed to open / load configuration file '/private/etc/php-fpm.conf'
+```bash
+$ sudo cp /private/etc/php-fpm.conf.default /private/etc/php-fpm.conf
+```
+
+> failed to open error_log (/usr/var/log/php-fpm.log): ...
+```bash
+$ sudo 
+```
+
+> unable to bind listening socket for address '127.0.0.1:9000': Address already in use
+```bash
+$ sudo pkill php-fpm && sudo php-fpm
+```
+Вообще, лучше настроить обмен данными через `unix:/usr/local/var/run/php-fpm.sock`
+
+> connect() to `unix:/usr/local/var/run/php-fpm.sock` failed (No such file or directory) while connecting to upstream
+```bash
+$ cd /usr/local/var/run
+$ sudo chmod 666 php-fpm.sock
+```
+Также, в файле `/usr/local/etc/php/7.1/php-fpm.conf` надо изменить параметр:
+```conf
+listen.mode = 0666
+```
+
+> 502 Bad Gateway
+```
+
 ```
