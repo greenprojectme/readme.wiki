@@ -111,8 +111,8 @@ $ sudo pkill php-fpm && sudo php-fpm
 $ cd /usr/local/var/run
 $ sudo chmod 666 php-fpm.sock
 ```
-Также, в файле `/usr/local/etc/php/7.1/php-fpm.conf` надо изменить параметры:
-```conf
+Также, в файле `/usr/local/etc/php/7.1/php-fpm.conf` или `/usr/local/etc/php/7.1/php-fpm.d/www.conf` надо изменить параметры:
+```ini
 listen.owner = %user_name%
 listen.group = staff
 listen.mode  = 0666
