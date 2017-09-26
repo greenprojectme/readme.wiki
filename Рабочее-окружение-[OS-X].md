@@ -81,3 +81,9 @@ $ sudo php-fpm
 - /usr/local/etc/nginx/nginx.conf
 - /usr/local/etc/php/7.1/php-fpm.d/www.conf
 - /usr/local/etc/php/7.1/php-fpm.conf
+
+### problems
+> Can't connect to local MySQL server through socket '/tmp/mysql.sock' (2)
+```bash
+$ sudo mysql.server start
+```
