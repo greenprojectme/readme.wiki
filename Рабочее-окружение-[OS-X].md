@@ -67,13 +67,13 @@ $db = new PDO("mysql:host=127.0.0.1;dbname=database;port=3306", "root", "PASSWOR
 ```bash
 $ sudo mysql.server start
 
+$ sudo pkill php-fpm
+$ sudo php-fpm
+
 $ sudo nginx -s stop && sudo nginx
 $ sudo nginx -s reload
 $ sudo pkill nginx   
 $ sudo nginx
-
-$ sudo pkill php-fpm
-$ sudo php-fpm
 
 $ sudo /etc/init.d/php-fastcgi start ;???
 ```
@@ -121,4 +121,29 @@ listen.mode  = 0666
 > 502 Bad Gateway
 ```
 
+```
+
+> File not found.
+
+Убедитесь, что в `/usr/local/etc/php/7.1/php-fpm.d/www.conf` значение
+```ini
+listen = /var/run/php-fpm.sock
+; или
+listen = 127.0.0.1:9000
+```
+совпадает с значением _fastcgi_pass_ в файле `/usr/local/etc/nginx/nginx.conf`
+```nginx
+server {
+    ...
+    location ~ \.php$ {
+        fastcgi_pass unix:/usr/local/var/run/php-fpm.sock;
+        # или, соответственно
+        fastcgi_pass 127.0.0.1:9000;
+        ...
+    }
+}
+```
+если потребовались изменения, перезапустите серверы _php-fpm_ и _nginx_
+```bash
+$ sudo pkill php-fpm && sudo php-fpm && sudo nginx -s stop && sudo nginx
 ```
