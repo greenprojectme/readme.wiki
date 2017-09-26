@@ -55,7 +55,8 @@ $ mysql -uroot -p
 $ brew install nginx
 ```
 
-
+#### PHP-PDO
+> Change `"host"` in the `app/config/database` file from `"localhost"` to `"127.0.0.1"`
 
 ---
 ### restart
