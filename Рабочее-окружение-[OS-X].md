@@ -111,9 +111,11 @@ $ sudo pkill php-fpm && sudo php-fpm
 $ cd /usr/local/var/run
 $ sudo chmod 666 php-fpm.sock
 ```
-Также, в файле `/usr/local/etc/php/7.1/php-fpm.conf` надо изменить параметр:
+Также, в файле `/usr/local/etc/php/7.1/php-fpm.conf` надо изменить параметры:
 ```conf
-listen.mode = 0666
+listen.owner = %user_name%
+listen.group = staff
+listen.mode  = 0666
 ```
 
 > 502 Bad Gateway
