@@ -56,7 +56,11 @@ $ brew install nginx
 ```
 
 #### PHP-PDO
-> Change `"host"` in the `app/config/database` file from `"localhost"` to `"127.0.0.1"`
+> Измените `"host"` в `connect.php` с `"localhost"` на `"127.0.0.1"`
+```php
+$db = new PDO("mysql:host=localhost;dbname=database;port=3306", "root", "PASSWORD"); // плохо
+$db = new PDO("mysql:host=127.0.0.1;dbname=database;port=3306", "root", "PASSWORD"); // хорошо
+```
 
 ---
 ### restart
