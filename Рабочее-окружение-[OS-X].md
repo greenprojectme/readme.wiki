@@ -90,6 +90,13 @@ $ sudo /etc/init.d/php-fastcgi start ;???
 $ sudo mysql.server start
 ```
 
+> The server quit without updating PID file (/usr/local/var/mysql/*.local.pid).
+```shell
+$ ls /usr/local/var/mysql/
+$ mv /usr/local/var/mysql/old-name.local.pid /usr/local/var/mysql/*.local.pid
+$ sudo mysql.server start
+```
+
 > failed to open / load configuration file '/private/etc/php-fpm.conf'
 ```bash
 $ sudo cp /private/etc/php-fpm.conf.default /private/etc/php-fpm.conf
